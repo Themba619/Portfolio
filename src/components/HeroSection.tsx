@@ -1,93 +1,87 @@
+import { ArrowDown, ArrowUpRight, Code2, GraduationCap, MapPin, Target } from 'lucide-react';
+import { publicAsset } from '@/lib/publicAsset';
+import { scrollToSection } from '@/lib/scroll';
 
-import { useState, useEffect } from 'react';
+const technologies = ['C# / .NET', 'ASP.NET Core', 'REST APIs', 'SQL / MariaDB', 'Systems Design'];
 
-import profileImage from "../../public/images/Profile.jpeg";
+const HeroSection = () => (
+  <section id="home" className="hero-section">
+    <div className="hero-grid" aria-hidden="true" />
+    <div className="hero-glow hero-glow-left" aria-hidden="true" />
+    <div className="hero-glow hero-glow-right" aria-hidden="true" />
+    <div className="hero-cityline" aria-hidden="true">
+      <i /><i /><i /><i /><i /><i /><i /><i /><i />
+    </div>
 
-const HeroSection = () => {
-  const [isLoaded, setIsLoaded] = useState(false);
-  
-  useEffect(() => {
-    // Simulate image loading
-    const timer = setTimeout(() => {
-      setIsLoaded(true);
-    }, 500);
-    
-    return () => clearTimeout(timer);
-  }, []);
+    <div className="hero-inner page-container">
+      <div className="hero-copy">
+        <p className="eyebrow"><span className="status-dot" /> Hello, I’m</p>
+        <h1>THEMBA BIYELA<span className="cursor-mark">|</span></h1>
+        <p className="hero-role">Backend developer <span>|</span> .NET <span>|</span> Data <span>|</span> Systems</p>
+        <p className="hero-description">
+          I am an Information Systems graduate with a strong interest in backend development,
+          data-driven applications and practical software solutions. My current focus is C#,
+          ASP.NET Core, REST APIs and database integration.
+        </p>
+        <div className="hero-actions">
+          <button
+            className="button button-primary"
+            type="button"
+            onClick={() => scrollToSection('projects')}
+          >
+            <Code2 size={18} aria-hidden="true" /> View Projects
+          </button>
+          <a
+            className="button button-secondary"
+            href="https://github.com/Themba619"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Explore GitHub <ArrowUpRight size={17} aria-hidden="true" />
+          </a>
+        </div>
+        <div className="hero-facts">
+          <span><MapPin size={16} aria-hidden="true" /> Johannesburg, South Africa</span>
+          <span><GraduationCap size={17} aria-hidden="true" /> Information Systems Honours</span>
+          <span><Target size={16} aria-hidden="true" /> Backend · APIs · Data</span>
+        </div>
+      </div>
 
-  return (
-    <section 
-      id="home" 
-      className="relative min-h-screen flex items-center justify-center overflow-hidden"
-      style={{
-        backgroundImage: `linear-gradient(rgba(245, 245, 240, 0.8), rgba(245, 245, 240, 0.8)), url('https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2340&q=80')`,
-        backgroundSize: 'cover',
-        backgroundPosition: 'center',
-      }}
+      <div className="profile-stage">
+        <div className="profile-hud" aria-hidden="true">
+          <span className="hud-ring hud-ring-one" />
+          <span className="hud-ring hud-ring-two" />
+          <span className="hud-ring hud-ring-three" />
+          <span className="hud-crosshair hud-crosshair-top" />
+          <span className="hud-crosshair hud-crosshair-bottom" />
+        </div>
+        <div className="portrait-frame">
+          <img
+            src={publicAsset('images/Profile.jpeg')}
+            alt="Portrait of Themba Biyela"
+            loading="eager"
+          />
+        </div>
+        <ul className="technology-labels" aria-label="Current development interests">
+          {technologies.map((technology, index) => (
+            <li key={technology} style={{ animationDelay: `${index * 100}ms` }}>
+              <span className="tech-label-dot" aria-hidden="true" /> {technology}
+            </li>
+          ))}
+        </ul>
+        <span className="portrait-caption">SYSTEMS / DATA / SOFTWARE</span>
+      </div>
+    </div>
+
+    <button
+      className="scroll-cue"
+      type="button"
+      aria-label="Scroll to featured projects"
+      onClick={() => scrollToSection('projects')}
     >
-      <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-24 py-20 flex flex-col md:flex-row items-center justify-between">
-        {/* Text Content */}
-        <div className={`text-center md:text-left md:w-1/2 mb-12 md:mb-0 transition-opacity duration-700 ${isLoaded ? 'opacity-100' : 'opacity-0'}`}>
-          <div className="animate-fade-in" style={{ animationDelay: '0.2s' }}>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-soft-dark leading-tight mb-4">
-              Themba Biyela
-            </h1>
-          </div>
-          
-          <div className="animate-fade-in" style={{ animationDelay: '0.4s' }}>
-            <p className="text-lg md:text-xl text-soft-dark/80 mb-8 max-w-lg">
-              Software Developer | Problem Solver 
-            </p>
-          </div>
-
-          <div >
-
-          </div>
-          
-          <div className="animate-fade-in" style={{ animationDelay: '0.6s' }}>
-            <button 
-              onClick={() => document.getElementById('portfolio')?.scrollIntoView({ behavior: 'smooth' })}
-              className="btn-primary"
-            >
-              View My Work
-            </button>
-          </div>
-        </div>
-        
-        {/* Profile Image */}
-        <div className={`md:w-1/2 flex justify-center md:justify-end transition-all duration-1000 ${isLoaded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
-          <div className="relative rounded-full h-60 w-60 md:h-72 md:w-72 lg:h-80 lg:w-80 overflow-hidden border-2 border-white shadow-lg flex items-center justify-center">
-            <div className="absolute inset-0">
-              <img 
-                src={profileImage} 
-                // dist\images\Profile.jpeg
-                alt="Themba Biyela - Software developer"
-                // className="h-full w-full object-cover transition-transform duration-700"
-                // style={{ transform: isLoaded ? 'scale(1)' : 'scale(1.1)' }}
-                className="absolute inset-0 w-full h-full object-cover"
-                style={{ transform: isLoaded ? 'scale(1.05)' : 'scale(1.1)' }}
-                onLoad={() => setIsLoaded(true)}
-              />
-            </div>
-            
-            {/* Image loading placeholder */}
-            {!isLoaded && (
-              <div className="absolute inset-0 flex items-center justify-center bg-gray-200/50 backdrop-blur-sm">
-                <div className="w-12 h-12 border-4 border-soft-blue/30 border-t-soft-blue rounded-full animate-slow-spin"></div>
-              </div>
-            )}
-          </div>
-        </div>
-      </div>
-      
-      {/* Scroll Indicator */}
-      <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
-        <div className="w-6 h-10 border-2 border-soft-dark/50 rounded-full flex justify-center pt-2">
-          <div className="w-1 h-2 bg-soft-dark/50 rounded-full"></div>
-        </div>
-      </div>
-    </section>
-  );
-};
+      <ArrowDown size={16} aria-hidden="true" />
+    </button>
+  </section>
+);
 
 export default HeroSection;

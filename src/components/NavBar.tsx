@@ -1,93 +1,86 @@
+import { useEffect, useState } from 'react';
+import { Github, Menu, X } from 'lucide-react';
+import { scrollToSection } from '@/lib/scroll';
 
-import { useState, useEffect } from 'react';
-import { cn } from '@/lib/utils';
-import profileImage from "../../public/images/Profile.jpeg";
+const links = [
+  { label: 'Home', id: 'home' },
+  { label: 'About', id: 'about' },
+  { label: 'Projects', id: 'projects' },
+  { label: 'Skills', id: 'skills' },
+  { label: 'Education', id: 'education' },
+  { label: 'Contact', id: 'contact' },
+];
 
 const NavBar = () => {
+  const [activeSection, setActiveSection] = useState('home');
+  const [menuOpen, setMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  // Handle scroll event
   useEffect(() => {
-    const handleScroll = () => {
-      if (window.scrollY > 10) {
-        setIsScrolled(true);
-      } else {
-        setIsScrolled(false);
-      }
+    const updateNavigation = () => {
+      setIsScrolled(window.scrollY > 12);
+      const current = [...links].reverse().find(({ id }) => {
+        const section = document.getElementById(id);
+        return section && section.getBoundingClientRect().top <= 120;
+      });
+      if (current) setActiveSection(current.id);
     };
 
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    updateNavigation();
+    window.addEventListener('scroll', updateNavigation, { passive: true });
+    return () => window.removeEventListener('scroll', updateNavigation);
   }, []);
 
-  // Handle smooth scrolling for anchor links
-  const scrollToSection = (sectionId: string) => {
-    setMobileMenuOpen(false);
-    const element = document.getElementById(sectionId);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
+  const closeMenu = () => setMenuOpen(false);
 
   return (
-    <nav 
-      className={cn(
-        "fixed top-0 left-0 right-0 z-50 py-4 px-6 md:px-12 transition-all duration-300",
-        isScrolled 
-          ? "glass-nav shadow-sm border-b border-gray-200/50" 
-          : "bg-transparent"
-      )}
-    >
-      <div className="max-w-7xl mx-auto flex items-center justify-between">
-        {/* Logo */}
-        
-        <a href={profileImage}>
-          Themba<span className="text-soft-blue">Biyela</span>
-        </a>
-
-        {/* Desktop Navigation */}
-        <div className="hidden md:flex items-center space-x-8">
-          <button onClick={() => scrollToSection('home')} className="nav-link">Home</button>
-          <button onClick={() => scrollToSection('about')} className="nav-link">About</button>
-          <button onClick={() => scrollToSection('portfolio')} className="nav-link">Portfolio</button>
-          <button onClick={() => scrollToSection('contact')} className="nav-link">Contact</button>
-        </div>
-
-        {/* Mobile Menu Button */}
-        <button 
-          className="md:hidden flex flex-col space-y-1.5"
-          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          aria-label="Toggle menu"
-        >
-          <span className={cn(
-            "block w-6 h-0.5 bg-soft-dark transition-transform duration-300",
-            mobileMenuOpen && "transform rotate-45 translate-y-2"
-          )}></span>
-          <span className={cn(
-            "block w-6 h-0.5 bg-soft-dark transition-opacity duration-300",
-            mobileMenuOpen && "opacity-0"
-          )}></span>
-          <span className={cn(
-            "block w-6 h-0.5 bg-soft-dark transition-transform duration-300",
-            mobileMenuOpen && "transform -rotate-45 -translate-y-2"
-          )}></span>
+    <header className={`site-header${isScrolled ? ' is-scrolled' : ''}`}>
+      <nav className="nav-shell" aria-label="Main navigation">
+        <button className="brand" type="button" onClick={() => { closeMenu(); scrollToSection('home'); }} aria-label="Themba Biyela home">
+          <span className="brand-mark" aria-hidden="true">&lt;/&gt;</span>
+          <span>Themba</span>
         </button>
-      </div>
 
-      {/* Mobile Menu */}
-      <div className={cn(
-        "md:hidden fixed inset-x-0 bg-white/95 backdrop-blur-lg transition-all duration-300 border-b border-gray-200/50 overflow-hidden",
-        mobileMenuOpen ? "max-h-60 py-4 shadow-md" : "max-h-0"
-      )}>
-        <div className="flex flex-col items-center space-y-4 px-6 py-2">
-          <button onClick={() => scrollToSection('home')} className="nav-link text-lg w-full text-center py-2">Home</button>
-          <button onClick={() => scrollToSection('about')} className="nav-link text-lg w-full text-center py-2">About</button>
-          <button onClick={() => scrollToSection('portfolio')} className="nav-link text-lg w-full text-center py-2">Portfolio</button>
-          <button onClick={() => scrollToSection('contact')} className="nav-link text-lg w-full text-center py-2">Contact</button>
+        <button
+          className="menu-toggle"
+          type="button"
+          aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          aria-expanded={menuOpen}
+          aria-controls="primary-navigation"
+          onClick={() => setMenuOpen((open) => !open)}
+        >
+          {menuOpen ? <X size={22} /> : <Menu size={22} />}
+        </button>
+
+        <div
+          id="primary-navigation"
+          className={`nav-content${menuOpen ? ' is-open' : ''}`}
+        >
+          <div className="nav-links">
+            {links.map(({ label, id }) => (
+              <button
+                key={id}
+                className={activeSection === id ? 'active' : ''}
+                aria-current={activeSection === id ? 'location' : undefined}
+                type="button"
+                onClick={() => { closeMenu(); scrollToSection(id); }}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+          <a
+            className="nav-github"
+            href="https://github.com/Themba619"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <Github size={17} aria-hidden="true" />
+            <span>GitHub</span>
+          </a>
         </div>
-      </div>
-    </nav>
+      </nav>
+    </header>
   );
 };
 
